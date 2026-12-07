@@ -1,0 +1,105 @@
+/* Steam interface colors (approximate; Valve publishes no official hex values) */
+:root {
+  --ink: #000;             /* text and rules (black) */
+  --gray: #4e697d;         /* secondary text */
+  --light: #a7bacc;        /* light steel */
+  --faint: #e3eaf0;        /* gridlines */
+  --rule: #ccd8e3;         /* light rules */
+  --accent: #66c0f4;       /* Steam light blue: the one pop-out color (marks) */
+  --accent-text: #417a9b;  /* darker Steam blue for accent TEXT, so it passes contrast on white */
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --gutter: clamp(24px, 6vw, 72px);   /* side margins: grow with the window, 24px on phones up to 72px */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: var(--ink); }
+body { font-family: var(--serif); -webkit-font-smoothing: antialiased; }
+
+/* ---------- Headline ---------- */
+.head { max-width: 1200px; margin: 0 auto; padding: 88px var(--gutter) 0; }
+h1 { font: 800 clamp(38px, 6vw, 66px)/0.98 var(--sans); letter-spacing: -0.035em; margin: 0 0 22px; }
+.dek { font-size: 20px; line-height: 1.55; margin: 0 0 14px; }
+.defs { font-size: 20px; line-height: 1.55; color: var(--ink); margin: 0 0 22px; padding-left: 0; list-style: none; }   /* same text as .dek */
+.defs li { margin: 0 0 6px; }
+.defs b { font-weight: 700; }
+.byline { font: 13px/1.4 var(--sans); color: var(--gray); margin: 0; padding-top: 12px; border-top: 1px solid var(--ink); }
+.byline b { color: var(--ink); }
+
+/* ---------- Stepper ---------- */
+.stepper { max-width: 1200px; margin: 64px auto 0; padding: 0 var(--gutter); }
+.progress { display: flex; gap: 6px; margin-bottom: 34px; }
+.progress span { flex: 1; height: 4px; background: var(--faint); }
+.progress span.on { background: var(--ink); }
+.step { display: none; grid-template-columns: 320px 1fr; gap: 52px; align-items: start; min-height: 540px; }
+.step.active { display: grid; }
+.step.wide { grid-template-columns: 280px 1fr; gap: 36px; }
+.copy .count { font: 700 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin: 0 0 20px; }
+.copy .count:focus { outline: none; }
+.copy h2 { font: 800 30px/1.1 var(--sans); letter-spacing: -0.02em; margin: 0 0 14px; }
+.copy p { font-size: 17px; line-height: 1.6; margin: 0 0 16px; }
+.copy .how { font: 13px/1.5 var(--sans); color: var(--gray); }
+.copy .how.tight { margin-bottom: 8px; }
+.copy ol { font-size: 17px; line-height: 1.6; padding-left: 22px; margin: 0 0 16px; }   /* same as .copy p */
+.copy ol li { margin-bottom: 8px; }
+.buttons { display: flex; gap: 22px; margin-top: 26px; align-items: center; }
+.buttons button { font: 700 16px/1 var(--sans); background: none; border: 0; padding: 0 0 4px; cursor: pointer; color: var(--ink); border-bottom: 2px solid var(--ink); }
+.buttons button.next { color: var(--accent-text); border-color: var(--accent); }
+.buttons button[hidden] { display: none; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Charts ---------- */
+.chart { margin: 0; min-width: 0; }
+.chart h3 { font: 700 17px/1.3 var(--sans); margin: 0 0 4px; }
+.chart .unit { font: 13px/1.4 var(--sans); color: var(--gray); margin: 0 0 14px; }
+.chart .note { font: 12px/1.45 var(--sans); color: var(--gray); margin-top: 10px; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart svg text { font-family: var(--sans); }
+.wrap { position: relative; }
+
+/* shared tooltip (tooltip.js) */
+.tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--ink); padding: 8px 10px;
+  font: 12px/1.45 var(--sans); max-width: 250px; box-shadow: 3px 3px 0 rgba(0,0,0,.08); z-index: 5; }
+.tip[hidden] { display: none; }
+.tip b { display: block; font-size: 13px; }
+[tabindex]:focus { outline: none; }
+rect.focusable:focus, rect.focusable:hover { stroke: var(--ink); stroke-width: 1.5px; }
+
+/* ---------- Step 2: key (legend) that doubles as the reorder control ---------- */
+.key { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin: 0 0 12px; font: 13px/1 var(--sans); }
+.key button { display: inline-flex; align-items: center; gap: 7px; background: none; border: 1px solid transparent; padding: 5px 7px; cursor: pointer; font: inherit; color: var(--ink); }
+.key button[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
+.key i { width: 12px; height: 12px; display: inline-block; }
+.state { font: 12px/1.4 var(--sans); color: var(--gray); margin: 0 0 8px; min-height: 17px; }
+.state button { background: none; border: 0; padding: 0; color: var(--accent-text); font: 700 12px var(--sans); cursor: pointer; text-decoration: underline; }
+
+/* ---------- Step 1: click-a-bar examples panel ---------- */
+.examples { font: 13px/1.5 var(--sans); margin: 8px 0 0; padding: 10px 0 0; border-top: 1px solid var(--faint); }
+.examples ol { margin: 4px 0 0; padding-left: 20px; }
+.examples .meta { color: var(--gray); }
+.examples button { background: none; border: 0; padding: 0; margin-left: 8px; color: var(--accent-text); font: 700 12px var(--sans); cursor: pointer; text-decoration: underline; }
+
+/* ---------- Step 3: Sankey ---------- */
+#c3 .node { cursor: grab; }
+#c3 .node.dragging { cursor: grabbing; }
+#c3 .node:focus rect { stroke: var(--ink); stroke-width: 2px; }
+#c3 .node-label { cursor: pointer; }
+#c3 path.focusable:focus { stroke: var(--ink); stroke-opacity: .7; }
+
+/* ---------- Ending + notes ---------- */
+.end { max-width: 1200px; margin: 80px auto 0; padding: 0 var(--gutter); }
+.end > :first-child { padding-top: 30px; border-top: 1px solid var(--ink); }
+.end p { font-size: 20px; line-height: 1.55; margin: 0 0 16px; }
+footer { max-width: 1200px; margin: 44px auto 0; padding: 0 var(--gutter) 96px; font: 12px/1.6 var(--sans); color: var(--ink); }
+footer b { color: var(--ink); }
+footer ul { padding-left: 16px; margin: 6px 0 0; }
+footer .refs-head { display: block; margin-top: 18px; }
+footer .ref { margin: 6px 0 0; padding-left: 2em; text-indent: -2em; }   /* hanging indent */
+footer a { color: var(--ink); text-decoration: underline; overflow-wrap: break-word; }   /* break the URL only if it can't fit on its own line */
+
+.load-error { position: fixed; left: 50%; top: 20px; transform: translateX(-50%); max-width: 560px; margin: 0;
+  padding: 12px 16px; background: #fff; border: 1px solid var(--ink); font: 14px/1.5 var(--sans); z-index: 20; }
+.load-error[hidden] { display: none; }
+
+@media (max-width: 860px) {
+  .step.active, .step.wide.active { grid-template-columns: 1fr; gap: 26px; }
+}

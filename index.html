@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can New Developers Make a Standout Game on Steam?</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="head">
+    <h1>Can New Developers Make a Standout Game on Steam?</h1>
+    <p class="dek">It's easy to assume that the biggest games are released by established studios. They have had
+      more experience, but does that mean developers’ first games are less popular? We looked at over 27,000 games on
+      Steam, using data collected in May 2019, to determine if games released early in a developer’s lifecycle can still become some of the most popular.
+      We look at three different measures of popularity:</p>
+    <ul class="defs">
+      <li><b>Reach:</b> the most owned games, defined as 1 million+ owners</li>
+      <li><b>Engagement:</b> the most-played games, defined as having an average playtime of 20+ hours</li>
+      <li><b>Approval:</b> the highest-rated games, defined as having at least a 95% positive rating with at least 500 reviews.</li>
+    </ul>
+    <p class="byline">By <b>Emma Martin</b> and <b>Raphael Allusson</b> · Data collected May 2019</p>
+  </header>
+
+  <section class="stepper" aria-label="Findings">
+    <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+
+    <!-- ===================== STEP 1: OVERVIEW ===================== -->
+    <article class="step active" aria-label="Step 1 of 3">
+      <div class="copy">
+        <p class="count" tabindex="-1">1 of 3</p>
+        <h2>Lots of first-time developers</h2>
+        <p>76% of developers on Steam had only released one game as of May 2019. Steam’s marketplace is flooded with
+          games from first-time developers. Out of the 16,565 developers in the dataset, 12,591 have exactly one game on Steam.</p>
+        <p>Have these first releases become popular?</p>
+        <p class="how">Click a bar to see that group's most-owned games. Hover over or tab to a bar for details.</p>
+        <div class="buttons"><button type="button" class="back" hidden>← Back</button><button type="button" class="next">Next →</button></div>
+      </div>
+      <figure class="chart">
+        <h3 id="title1">Most Steam developers have released one game</h3>
+        <p class="unit">Grouped by how many games the developer has on Steam. Each group covers twice the range of the one before.</p>
+        <div class="wrap"><div id="c1"></div><div class="tip" id="tip1" hidden></div></div>
+        <div class="examples" id="ex1" aria-live="polite" hidden></div>
+      </figure>
+    </article>
+
+    <!-- ===================== STEP 2: MAIN CLAIM ===================== -->
+    <article class="step" aria-label="Step 2 of 3">
+      <div class="copy">
+        <p class="count" tabindex="-1">2 of 3</p>
+        <h2>First games can be hits</h2>
+        <p>First releases do become popular, although slightly less often than their share of all games would suggest.
+          Developer’s first games make up 50% of the most owned games, 49% of the most-played games, and 54% of the
+          highest-rated games while they account for 61% of all games. An established history of releasing games may
+          help a little, but first releases still make it big. Across all measures of popularity, first releases are about half.</p>
+        <p>As developers release more games, how do they set prices, and how long do players stick with them?</p>
+        <p class="how">Click a group in the key to line it up on the left of every bar. Hover over or tab to a segment for counts.</p>
+        <div class="buttons"><button type="button" class="back">← Back</button><button type="button" class="next">Next →</button></div>
+      </div>
+      <figure class="chart">
+        <h3>What the most popular games are made of: about half are first games</h3>
+        <p class="unit">Each bar splits a group of games by where each game falls in its developer's release history on Steam.
+          The top bar shows all games, for comparison.</p>
+        <div class="key" id="key2" role="group" aria-label="Line up a group on the left"></div>
+        <p class="state" id="state2" aria-live="polite"></p>
+        <div class="wrap"><div id="c2"></div><div class="tip" id="tip2" hidden></div></div>
+      </figure>
+    </article>
+
+    <!-- ===================== STEP 3: EXPLORE ===================== -->
+    <article class="step wide" aria-label="Step 3 of 3">
+      <div class="copy">
+        <p class="count" tabindex="-1">3 of 3</p>
+        <h2>Your turn!</h2>
+        <p>Follow games from their place in a developer's lineup, to their price, to their average playtime. Try to find
+          out the answers to the below questions, or make your own discoveries!</p>
+        <ol>
+          <li>What price range do most first games fall into?</li>
+          <li>Do developers charge more once they've released five or more games?</li>
+          <li>How long do people usually play free games?</li>
+        </ol>
+        <p class="how">Click any group in any column to highlight the games that pass through it. Drag a group up or
+          down to line it up with another for comparison.</p>
+        <div class="buttons"><button type="button" class="back">← Back</button><button type="button" class="next" hidden>Next →</button></div>
+      </div>
+      <figure class="chart">
+        <h3>Release order → price → average playtime</h3>
+        <p class="unit">6,170 games with playtime data. Band width = number of games. Prices are each game's original (non-sale) price in pounds when the data was collected.</p>
+        <p class="state" id="state3" aria-live="polite"></p>
+        <p class="state"><button type="button" id="resetLayout3">Reset</button></p>
+        <div class="wrap"><div id="c3"></div><div class="tip" id="tip3" hidden></div></div>
+      </figure>
+    </article>
+  </section>
+
+  <section class="end">
+    <p>If you’re thinking about releasing your first game, it can still become popular (no matter how you define
+      popularity). Whether you want a small group of dedicated players, rave reviews, or lots of people to download
+      your game, all are possible. Plenty of first releases become very popular, even if the developer doesn’t go on to
+      make more games.</p>
+  </section>
+
+  <footer>
+    <b>About the data</b>
+    <ul>
+      <li>Steam Store Games dataset (Steam store + SteamSpy, collected May 2019), via Kaggle. 27,075 games.</li>
+      <li>Owners are SteamSpy estimates given as ranges; we use the lower end. Playtime exists for 6,170 games.</li>
+      <li>Prices are in pounds (GBP), as recorded in the dataset: each game's original (non-sale) price at the time
+        the data was collected (May 2019), not any discounted price.</li>
+      <li>Developer = first developer listed. Release order = rank of a game's release date among that developer's
+        games (same-day ties broken by dataset order; counting every debut-day game as a first game changes the
+        results by 2 points or less).</li>
+      <li>Developer catalog sizes are highly skewed, so step 1 uses logarithmic (doubling) bins (Newman, 2005).</li>
+    </ul>
+    <b class="refs-head">Data reference</b>
+    <p class="ref">Davis, N. (2019). <i>Steam Store Games (Clean dataset)</i> [Data Set]. Kaggle.
+      <a href="https://www.kaggle.com/datasets/nikdavis/steam-store-games/">https://www.kaggle.com/datasets/nikdavis/steam-store-games/</a></p>
+  </footer>
+
+  <p class="load-error" id="loadError" role="alert" hidden>
+    The chart data couldn't be loaded. Open this page through a local server (for example
+    <code>python -m http.server 8000</code>, then http://localhost:8000), not by double-clicking the file.
+  </p>
+
+  <!-- D3 and d3-sankey must load before the module script -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12.3/dist/d3-sankey.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

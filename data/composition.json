@@ -1,0 +1,124 @@
+{
+ "groups": [
+  "1st game",
+  "2nd game",
+  "3rd–4th",
+  "5th or later"
+ ],
+ "rows": [
+  {
+   "key": "all",
+   "label": "All games",
+   "measure": "For comparison",
+   "rule": "every game in the dataset",
+   "total": 27075,
+   "counts": [
+    16565,
+    3974,
+    2879,
+    3657
+   ]
+  },
+  {
+   "key": "reach",
+   "label": "Most-owned games",
+   "measure": "Reach",
+   "rule": "1 million+ owners",
+   "total": 554,
+   "counts": [
+    278,
+    82,
+    77,
+    117
+   ]
+  },
+  {
+   "key": "engagement",
+   "label": "Most-played games",
+   "measure": "Engagement",
+   "rule": "20+ hours played on average",
+   "total": 509,
+   "counts": [
+    247,
+    63,
+    77,
+    122
+   ]
+  },
+  {
+   "key": "approval",
+   "label": "Highest-rated games",
+   "measure": "Approval",
+   "rule": "Overwhelmingly Positive (95%+, 500+ reviews)",
+   "total": 314,
+   "counts": [
+    168,
+    55,
+    44,
+    47
+   ]
+  }
+ ],
+ "cutoffs": [
+  {
+   "measure": "reach",
+   "rule": "500k+ owners",
+   "total": 1067,
+   "firstShare": 0.506
+  },
+  {
+   "measure": "reach",
+   "rule": "1M+ owners",
+   "total": 554,
+   "firstShare": 0.502
+  },
+  {
+   "measure": "reach",
+   "rule": "2M+ owners",
+   "total": 266,
+   "firstShare": 0.47
+  },
+  {
+   "measure": "reach",
+   "rule": "5M+ owners",
+   "total": 73,
+   "firstShare": 0.397
+  },
+  {
+   "measure": "engagement",
+   "rule": "10+ hours",
+   "total": 957,
+   "firstShare": 0.495
+  },
+  {
+   "measure": "engagement",
+   "rule": "20+ hours",
+   "total": 509,
+   "firstShare": 0.485
+  },
+  {
+   "measure": "engagement",
+   "rule": "50+ hours",
+   "total": 188,
+   "firstShare": 0.58
+  },
+  {
+   "measure": "approval",
+   "rule": "90%+ positive, 500+ reviews",
+   "total": 1028,
+   "firstShare": 0.551
+  },
+  {
+   "measure": "approval",
+   "rule": "95%+ positive, 500+ reviews",
+   "total": 314,
+   "firstShare": 0.535
+  },
+  {
+   "measure": "approval",
+   "rule": "95%+ positive, 100+ reviews",
+   "total": 620,
+   "firstShare": 0.54
+  }
+ ]
+}

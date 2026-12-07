@@ -1,0 +1,683 @@
+{
+ "totalGames": 6170,
+ "groups": [
+  "1st game",
+  "2nd game",
+  "3rd–4th",
+  "5th or later"
+ ],
+ "prices": [
+  "Free",
+  "£0.01–4.99",
+  "£5–9.99",
+  "£10–19.99",
+  "£20+"
+ ],
+ "playtimes": [
+  "Under 1 hr",
+  "1–5 hrs",
+  "5–20 hrs",
+  "20–100 hrs",
+  "100+ hrs"
+ ],
+ "nodes": [
+  {
+   "id": "1st game",
+   "column": 0
+  },
+  {
+   "id": "2nd game",
+   "column": 0
+  },
+  {
+   "id": "3rd–4th",
+   "column": 0
+  },
+  {
+   "id": "5th or later",
+   "column": 0
+  },
+  {
+   "id": "Free",
+   "column": 1
+  },
+  {
+   "id": "£0.01–4.99",
+   "column": 1
+  },
+  {
+   "id": "£5–9.99",
+   "column": 1
+  },
+  {
+   "id": "£10–19.99",
+   "column": 1
+  },
+  {
+   "id": "£20+",
+   "column": 1
+  },
+  {
+   "id": "Under 1 hr",
+   "column": 2
+  },
+  {
+   "id": "1–5 hrs",
+   "column": 2
+  },
+  {
+   "id": "5–20 hrs",
+   "column": 2
+  },
+  {
+   "id": "20–100 hrs",
+   "column": 2
+  },
+  {
+   "id": "100+ hrs",
+   "column": 2
+  }
+ ],
+ "paths": [
+  {
+   "order": "1st game",
+   "price": "Free",
+   "play": "Under 1 hr",
+   "value": 291
+  },
+  {
+   "order": "1st game",
+   "price": "Free",
+   "play": "1–5 hrs",
+   "value": 144
+  },
+  {
+   "order": "1st game",
+   "price": "Free",
+   "play": "5–20 hrs",
+   "value": 62
+  },
+  {
+   "order": "1st game",
+   "price": "Free",
+   "play": "20–100 hrs",
+   "value": 56
+  },
+  {
+   "order": "1st game",
+   "price": "Free",
+   "play": "100+ hrs",
+   "value": 24
+  },
+  {
+   "order": "1st game",
+   "price": "£0.01–4.99",
+   "play": "Under 1 hr",
+   "value": 250
+  },
+  {
+   "order": "1st game",
+   "price": "£0.01–4.99",
+   "play": "1–5 hrs",
+   "value": 853
+  },
+  {
+   "order": "1st game",
+   "price": "£0.01–4.99",
+   "play": "5–20 hrs",
+   "value": 274
+  },
+  {
+   "order": "1st game",
+   "price": "£0.01–4.99",
+   "play": "20–100 hrs",
+   "value": 19
+  },
+  {
+   "order": "1st game",
+   "price": "£0.01–4.99",
+   "play": "100+ hrs",
+   "value": 6
+  },
+  {
+   "order": "1st game",
+   "price": "£5–9.99",
+   "play": "Under 1 hr",
+   "value": 159
+  },
+  {
+   "order": "1st game",
+   "price": "£5–9.99",
+   "play": "1–5 hrs",
+   "value": 380
+  },
+  {
+   "order": "1st game",
+   "price": "£5–9.99",
+   "play": "5–20 hrs",
+   "value": 196
+  },
+  {
+   "order": "1st game",
+   "price": "£5–9.99",
+   "play": "20–100 hrs",
+   "value": 33
+  },
+  {
+   "order": "1st game",
+   "price": "£5–9.99",
+   "play": "100+ hrs",
+   "value": 2
+  },
+  {
+   "order": "1st game",
+   "price": "£10–19.99",
+   "play": "Under 1 hr",
+   "value": 103
+  },
+  {
+   "order": "1st game",
+   "price": "£10–19.99",
+   "play": "1–5 hrs",
+   "value": 271
+  },
+  {
+   "order": "1st game",
+   "price": "£10–19.99",
+   "play": "5–20 hrs",
+   "value": 230
+  },
+  {
+   "order": "1st game",
+   "price": "£10–19.99",
+   "play": "20–100 hrs",
+   "value": 60
+  },
+  {
+   "order": "1st game",
+   "price": "£10–19.99",
+   "play": "100+ hrs",
+   "value": 6
+  },
+  {
+   "order": "1st game",
+   "price": "£20+",
+   "play": "Under 1 hr",
+   "value": 13
+  },
+  {
+   "order": "1st game",
+   "price": "£20+",
+   "play": "1–5 hrs",
+   "value": 29
+  },
+  {
+   "order": "1st game",
+   "price": "£20+",
+   "play": "5–20 hrs",
+   "value": 45
+  },
+  {
+   "order": "1st game",
+   "price": "£20+",
+   "play": "20–100 hrs",
+   "value": 33
+  },
+  {
+   "order": "1st game",
+   "price": "£20+",
+   "play": "100+ hrs",
+   "value": 8
+  },
+  {
+   "order": "2nd game",
+   "price": "Free",
+   "play": "Under 1 hr",
+   "value": 63
+  },
+  {
+   "order": "2nd game",
+   "price": "Free",
+   "play": "1–5 hrs",
+   "value": 24
+  },
+  {
+   "order": "2nd game",
+   "price": "Free",
+   "play": "5–20 hrs",
+   "value": 28
+  },
+  {
+   "order": "2nd game",
+   "price": "Free",
+   "play": "20–100 hrs",
+   "value": 4
+  },
+  {
+   "order": "2nd game",
+   "price": "Free",
+   "play": "100+ hrs",
+   "value": 3
+  },
+  {
+   "order": "2nd game",
+   "price": "£0.01–4.99",
+   "play": "Under 1 hr",
+   "value": 85
+  },
+  {
+   "order": "2nd game",
+   "price": "£0.01–4.99",
+   "play": "1–5 hrs",
+   "value": 233
+  },
+  {
+   "order": "2nd game",
+   "price": "£0.01–4.99",
+   "play": "5–20 hrs",
+   "value": 68
+  },
+  {
+   "order": "2nd game",
+   "price": "£0.01–4.99",
+   "play": "20–100 hrs",
+   "value": 7
+  },
+  {
+   "order": "2nd game",
+   "price": "£0.01–4.99",
+   "play": "100+ hrs",
+   "value": 3
+  },
+  {
+   "order": "2nd game",
+   "price": "£5–9.99",
+   "play": "Under 1 hr",
+   "value": 52
+  },
+  {
+   "order": "2nd game",
+   "price": "£5–9.99",
+   "play": "1–5 hrs",
+   "value": 94
+  },
+  {
+   "order": "2nd game",
+   "price": "£5–9.99",
+   "play": "5–20 hrs",
+   "value": 68
+  },
+  {
+   "order": "2nd game",
+   "price": "£5–9.99",
+   "play": "20–100 hrs",
+   "value": 5
+  },
+  {
+   "order": "2nd game",
+   "price": "£5–9.99",
+   "play": "100+ hrs",
+   "value": 1
+  },
+  {
+   "order": "2nd game",
+   "price": "£10–19.99",
+   "play": "Under 1 hr",
+   "value": 27
+  },
+  {
+   "order": "2nd game",
+   "price": "£10–19.99",
+   "play": "1–5 hrs",
+   "value": 80
+  },
+  {
+   "order": "2nd game",
+   "price": "£10–19.99",
+   "play": "5–20 hrs",
+   "value": 79
+  },
+  {
+   "order": "2nd game",
+   "price": "£10–19.99",
+   "play": "20–100 hrs",
+   "value": 21
+  },
+  {
+   "order": "2nd game",
+   "price": "£10–19.99",
+   "play": "100+ hrs",
+   "value": 1
+  },
+  {
+   "order": "2nd game",
+   "price": "£20+",
+   "play": "Under 1 hr",
+   "value": 2
+  },
+  {
+   "order": "2nd game",
+   "price": "£20+",
+   "play": "1–5 hrs",
+   "value": 17
+  },
+  {
+   "order": "2nd game",
+   "price": "£20+",
+   "play": "5–20 hrs",
+   "value": 23
+  },
+  {
+   "order": "2nd game",
+   "price": "£20+",
+   "play": "20–100 hrs",
+   "value": 15
+  },
+  {
+   "order": "2nd game",
+   "price": "£20+",
+   "play": "100+ hrs",
+   "value": 2
+  },
+  {
+   "order": "3rd–4th",
+   "price": "Free",
+   "play": "Under 1 hr",
+   "value": 30
+  },
+  {
+   "order": "3rd–4th",
+   "price": "Free",
+   "play": "1–5 hrs",
+   "value": 14
+  },
+  {
+   "order": "3rd–4th",
+   "price": "Free",
+   "play": "5–20 hrs",
+   "value": 6
+  },
+  {
+   "order": "3rd–4th",
+   "price": "Free",
+   "play": "20–100 hrs",
+   "value": 9
+  },
+  {
+   "order": "3rd–4th",
+   "price": "Free",
+   "play": "100+ hrs",
+   "value": 1
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£0.01–4.99",
+   "play": "Under 1 hr",
+   "value": 58
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£0.01–4.99",
+   "play": "1–5 hrs",
+   "value": 184
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£0.01–4.99",
+   "play": "5–20 hrs",
+   "value": 56
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£0.01–4.99",
+   "play": "20–100 hrs",
+   "value": 7
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£0.01–4.99",
+   "play": "100+ hrs",
+   "value": 1
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£5–9.99",
+   "play": "Under 1 hr",
+   "value": 46
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£5–9.99",
+   "play": "1–5 hrs",
+   "value": 76
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£5–9.99",
+   "play": "5–20 hrs",
+   "value": 53
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£5–9.99",
+   "play": "20–100 hrs",
+   "value": 9
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£5–9.99",
+   "play": "100+ hrs",
+   "value": 1
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£10–19.99",
+   "play": "Under 1 hr",
+   "value": 20
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£10–19.99",
+   "play": "1–5 hrs",
+   "value": 61
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£10–19.99",
+   "play": "5–20 hrs",
+   "value": 56
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£10–19.99",
+   "play": "20–100 hrs",
+   "value": 25
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£10–19.99",
+   "play": "100+ hrs",
+   "value": 2
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£20+",
+   "play": "Under 1 hr",
+   "value": 4
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£20+",
+   "play": "1–5 hrs",
+   "value": 13
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£20+",
+   "play": "5–20 hrs",
+   "value": 23
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£20+",
+   "play": "20–100 hrs",
+   "value": 19
+  },
+  {
+   "order": "3rd–4th",
+   "price": "£20+",
+   "play": "100+ hrs",
+   "value": 3
+  },
+  {
+   "order": "5th or later",
+   "price": "Free",
+   "play": "Under 1 hr",
+   "value": 22
+  },
+  {
+   "order": "5th or later",
+   "price": "Free",
+   "play": "1–5 hrs",
+   "value": 23
+  },
+  {
+   "order": "5th or later",
+   "price": "Free",
+   "play": "5–20 hrs",
+   "value": 13
+  },
+  {
+   "order": "5th or later",
+   "price": "Free",
+   "play": "20–100 hrs",
+   "value": 1
+  },
+  {
+   "order": "5th or later",
+   "price": "Free",
+   "play": "100+ hrs",
+   "value": 4
+  },
+  {
+   "order": "5th or later",
+   "price": "£0.01–4.99",
+   "play": "Under 1 hr",
+   "value": 71
+  },
+  {
+   "order": "5th or later",
+   "price": "£0.01–4.99",
+   "play": "1–5 hrs",
+   "value": 165
+  },
+  {
+   "order": "5th or later",
+   "price": "£0.01–4.99",
+   "play": "5–20 hrs",
+   "value": 46
+  },
+  {
+   "order": "5th or later",
+   "price": "£0.01–4.99",
+   "play": "20–100 hrs",
+   "value": 2
+  },
+  {
+   "order": "5th or later",
+   "price": "£0.01–4.99",
+   "play": "100+ hrs",
+   "value": 2
+  },
+  {
+   "order": "5th or later",
+   "price": "£5–9.99",
+   "play": "Under 1 hr",
+   "value": 40
+  },
+  {
+   "order": "5th or later",
+   "price": "£5–9.99",
+   "play": "1–5 hrs",
+   "value": 71
+  },
+  {
+   "order": "5th or later",
+   "price": "£5–9.99",
+   "play": "5–20 hrs",
+   "value": 30
+  },
+  {
+   "order": "5th or later",
+   "price": "£5–9.99",
+   "play": "20–100 hrs",
+   "value": 7
+  },
+  {
+   "order": "5th or later",
+   "price": "£5–9.99",
+   "play": "100+ hrs",
+   "value": 5
+  },
+  {
+   "order": "5th or later",
+   "price": "£10–19.99",
+   "play": "Under 1 hr",
+   "value": 19
+  },
+  {
+   "order": "5th or later",
+   "price": "£10–19.99",
+   "play": "1–5 hrs",
+   "value": 60
+  },
+  {
+   "order": "5th or later",
+   "price": "£10–19.99",
+   "play": "5–20 hrs",
+   "value": 69
+  },
+  {
+   "order": "5th or later",
+   "price": "£10–19.99",
+   "play": "20–100 hrs",
+   "value": 27
+  },
+  {
+   "order": "5th or later",
+   "price": "£10–19.99",
+   "play": "100+ hrs",
+   "value": 1
+  },
+  {
+   "order": "5th or later",
+   "price": "£20+",
+   "play": "Under 1 hr",
+   "value": 10
+  },
+  {
+   "order": "5th or later",
+   "price": "£20+",
+   "play": "1–5 hrs",
+   "value": 38
+  },
+  {
+   "order": "5th or later",
+   "price": "£20+",
+   "play": "5–20 hrs",
+   "value": 43
+  },
+  {
+   "order": "5th or later",
+   "price": "£20+",
+   "play": "20–100 hrs",
+   "value": 64
+  },
+  {
+   "order": "5th or later",
+   "price": "£20+",
+   "play": "100+ hrs",
+   "value": 8
+  }
+ ]
+}

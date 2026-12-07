@@ -1,0 +1,138 @@
+{
+ "totalDevelopers": 16565,
+ "totalGames": 27075,
+ "bins": [
+  {
+   "label": "1",
+   "developers": 12591,
+   "games": 12591,
+   "examples": [
+    {
+     "name": "PLAYERUNKNOWN'S BATTLEGROUNDS",
+     "dev": "PUBG Corporation",
+     "owners": 50000000
+    },
+    {
+     "name": "Unturned",
+     "dev": "Smartly Dressed Games",
+     "owners": 20000000
+    },
+    {
+     "name": "PAYDAY 2",
+     "dev": "OVERKILL - a Starbreeze Studio.",
+     "owners": 10000000
+    }
+   ]
+  },
+  {
+   "label": "2",
+   "developers": 2125,
+   "games": 4250,
+   "examples": [
+    {
+     "name": "Robocraft",
+     "dev": "Freejam",
+     "owners": 10000000
+    },
+    {
+     "name": "Warface",
+     "dev": "My.com",
+     "owners": 10000000
+    },
+    {
+     "name": "Dead by Daylight",
+     "dev": "Behaviour Digital Inc.",
+     "owners": 5000000
+    }
+   ]
+  },
+  {
+   "label": "3–4",
+   "developers": 1171,
+   "games": 3865,
+   "examples": [
+    {
+     "name": "Warframe",
+     "dev": "Digital Extremes",
+     "owners": 20000000
+    },
+    {
+     "name": "Garry's Mod",
+     "dev": "Facepunch Studios",
+     "owners": 10000000
+    },
+    {
+     "name": "War Thunder",
+     "dev": "Gaijin Entertainment",
+     "owners": 10000000
+    }
+   ]
+  },
+  {
+   "label": "5–8",
+   "developers": 445,
+   "games": 2683,
+   "examples": [
+    {
+     "name": "Grand Theft Auto V",
+     "dev": "Rockstar North",
+     "owners": 10000000
+    },
+    {
+     "name": "The Witcher® 3: Wild Hunt",
+     "dev": "CD PROJEKT RED",
+     "owners": 5000000
+    },
+    {
+     "name": "Life is Strange - Episode 1",
+     "dev": "DONTNOD Entertainment",
+     "owners": 5000000
+    }
+   ]
+  },
+  {
+   "label": "9–16",
+   "developers": 168,
+   "games": 1911,
+   "examples": [
+    {
+     "name": "The Elder Scrolls V: Skyrim",
+     "dev": "Bethesda Game Studios",
+     "owners": 10000000
+    },
+    {
+     "name": "Euro Truck Simulator 2",
+     "dev": "SCS Software",
+     "owners": 5000000
+    },
+    {
+     "name": "Borderlands 2",
+     "dev": "Gearbox Software",
+     "owners": 5000000
+    }
+   ]
+  },
+  {
+   "label": "17+",
+   "developers": 65,
+   "games": 1775,
+   "examples": [
+    {
+     "name": "Dota 2",
+     "dev": "Valve",
+     "owners": 100000000
+    },
+    {
+     "name": "Tom Clancy's Rainbow Six® Siege",
+     "dev": "Ubisoft Montreal",
+     "owners": 5000000
+    },
+    {
+     "name": "DOOM",
+     "dev": "id Software",
+     "owners": 2000000
+    }
+   ]
+  }
+ ]
+}
