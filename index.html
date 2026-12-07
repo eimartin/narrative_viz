@@ -23,7 +23,13 @@
   </header>
 
   <section class="stepper" aria-label="Findings">
-    <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+    <!-- one Back / Next bar for all steps: stays at the top of the window, so Next never moves -->
+    <nav class="stepbar" aria-label="Step navigation">
+      <button type="button" class="back" disabled>← Back</button>
+      <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+      <button type="button" class="next">Next →</button>
+      <button type="button" class="start-over" hidden>↺ Start over</button>
+    </nav>
 
     <!-- ===================== STEP 1: RELEASES OVER TIME ===================== -->
     <article class="step active" aria-label="Step 1 of 4">
@@ -36,7 +42,6 @@
           every month even more. Steam Direct is still in place today, and the number of games released on Steam continues to grow. According to SteamDB, about 21,000 games came out on Steam in 2025.</p>
         <p>Are these new releases coming from experienced developers or newcomers?</p>
         <p class="how">Press Play to watch releases build up over time, or drag the slider to move through the years.</p>
-        <div class="buttons"><button type="button" class="back" hidden>← Back</button><button type="button" class="next">Next →</button></div>
       </div>
       <figure class="chart">
         <h3 id="title0">As Steam loosened its screening, releases surged</h3>
@@ -66,7 +71,6 @@
           first game, a new developer's biggest competition isn't big studios, it's the thousands of other first-time developers.</p>
         <p>But have some of these first releases still become popular despite this competition?</p>
         <p class="how">Click a bar to see that group's most-owned games. Hover over or tab to a bar for details.</p>
-        <div class="buttons"><button type="button" class="back">← Back</button><button type="button" class="next">Next →</button></div>
       </div>
       <figure class="chart">
         <h3 id="title1">Most Steam developers have released one game</h3>
@@ -90,7 +94,6 @@
         developers' only games.</p>
         <p>As developers release more games, how do they set prices, and how long do players stick with them?</p>
         <p class="how">Click a group in the key to line it up on the left of every bar. Hover over or tab to a segment for counts.</p>
-        <div class="buttons"><button type="button" class="back">← Back</button><button type="button" class="next">Next →</button></div>
       </div>
       <figure class="chart">
         <h3>What the most popular games are made of: about half are first games</h3>
@@ -118,7 +121,6 @@
         </ol>
         <p class="how">Click any group in any column to highlight the games that pass through it. Drag a group up or
           down to line it up with another for comparison.</p>
-        <div class="buttons"><button type="button" class="back">← Back</button><button type="button" class="start-over">↺ Start over</button></div>
       </div>
       <figure class="chart">
         <h3>Release order → price → average playtime</h3>

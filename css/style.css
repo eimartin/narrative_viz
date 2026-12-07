@@ -42,15 +42,24 @@ h1 { font: 800 clamp(38px, 6vw, 66px)/0.98 var(--sans); letter-spacing: -0.035em
 
 /* ---------- Stepper ---------- */
 .stepper { max-width: 1320px; margin: 64px auto 0; padding: 0 var(--gutter); }
-.progress { display: flex; gap: 6px; margin-bottom: 34px; }
+/* shared Back / progress / Next bar, pinned to the top of the window while reading the steps */
+.stepbar { position: sticky; top: 0; z-index: 10; background: #fff; display: flex; align-items: center; gap: 24px;
+  padding: 14px 0; margin-bottom: 20px; }
+.stepbar button { flex: none; width: 112px; font: 700 16px/1 var(--sans); background: none; border: 0; padding: 0 0 4px;
+  cursor: pointer; color: var(--ink); text-align: left;
+  text-decoration: underline 2px var(--ink); text-underline-offset: 6px; }   /* fixed width: the progress bar never shifts */
+.stepbar .next, .stepbar .start-over { text-align: right; color: var(--accent-text); text-decoration-color: var(--accent); }
+.stepbar .back:disabled { visibility: hidden; }   /* keeps its space on step 1, so nothing shifts */
+.stepbar button[hidden] { display: none; }
+.progress { flex: 1; display: flex; gap: 6px; }
 .progress span { flex: 1; height: 4px; background: var(--faint); }
 .progress span.on { background: var(--ink); }
 /* Every step: text on the left, chart on the right. The chart is pinned (sticky) near the top of the window,
    so it stays fully in view while the reader scrolls a long text column beside it. */
 .step { display: none; grid-template-columns: 440px 1fr; gap: 48px; align-items: start; }
 .step.active { display: grid; }
-.step .chart { position: sticky; top: 16px; }
-.copy .count { font: 700 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin: 0 0 20px; }
+.step .chart { position: sticky; top: 68px; }   /* just below the step bar */
+.copy .count { scroll-margin-top: 80px; font: 700 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin: 0 0 20px; }   /* scroll-margin: when a new step gets focus, keep it below the step bar */
 .copy .count:focus { outline: none; }
 .copy h2 { font: 800 30px/1.1 var(--sans); letter-spacing: -0.02em; margin: 0 0 14px; }
 .copy p { font-size: 17px; line-height: 1.6; margin: 0 0 16px; }
@@ -58,10 +67,6 @@ h1 { font: 800 clamp(38px, 6vw, 66px)/0.98 var(--sans); letter-spacing: -0.035em
 .copy .how.tight { margin-bottom: 8px; }
 .copy ol { font-size: 17px; line-height: 1.6; padding-left: 22px; margin: 0 0 16px; }   /* same as .copy p */
 .copy ol li { margin-bottom: 8px; }
-.buttons { display: flex; gap: 22px; margin-top: 26px; align-items: center; }
-.buttons button { font: 700 16px/1 var(--sans); background: none; border: 0; padding: 0 0 4px; cursor: pointer; color: var(--ink); border-bottom: 2px solid var(--ink); }
-.buttons button.next, .buttons button.start-over { color: var(--accent-text); border-color: var(--accent); }
-.buttons button[hidden] { display: none; }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* ---------- Charts ---------- */
