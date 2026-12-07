@@ -8,6 +8,7 @@ Outputs (in output_folder, default ./data):
     histogram.json    developers per catalog-size bin (step 1)
     composition.json  release-order mix of all games vs. top games, plus cutoff variants (step 2)
     sankey.json       release order -> price -> playtime paths, games with playtime data only (step 3)
+    releases.json     games released per month, 2006-2018, with Steam policy events (intro chart)
 
 Definitions (keep these identical everywhere on the page and in the write-up):
     developer      first name listed in the `developer` column (blank -> "Unknown developer")
@@ -117,7 +118,18 @@ for g in ORDER:
             if v: paths.append({"order": g, "price": x, "play": y, "value": v})
 sankey = {"totalGames": int(len(p)), "groups": ORDER, "prices": PRICE, "playtimes": PLAY, "nodes": nodes, "paths": paths}
 
-for name, obj in [("histogram", histogram), ("composition", composition), ("sankey", sankey)]:
+# ---------- releases.json: games released per month, Jan 2006 - Dec 2018 (context chart) ----------
+# 2019 is excluded because the data ends in May 2019 and its months are incomplete.
+months = pd.period_range("2006-01", "2018-12", freq="M")
+per_month = d["release_date"].dt.to_period("M").value_counts().reindex(months, fill_value=0)
+avg3 = per_month.rolling(3, center=True, min_periods=1).mean()
+releases = {
+    "months": [{"month": str(m), "games": int(v), "avg": round(float(a), 1)} for m, v, a in zip(months, per_month, avg3)],
+    "events": [{"date": "2012-08", "label": "Greenlight launches", "detail": "Players vote games onto Steam"},
+               {"date": "2017-06", "label": "Steam Direct replaces Greenlight", "detail": "Anyone can publish for a $100 fee"}],
+}
+
+for name, obj in [("histogram", histogram), ("composition", composition), ("sankey", sankey), ("releases", releases)]:
     # explicit UTF-8: on Windows the default is cp1252, which breaks the en dashes in labels like "3rd–4th"
     (OUT / f"{name}.json").write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
@@ -132,9 +144,10 @@ checks = {
     "engagement top 509, 247 first (49%)": (first[2]["total"], first[2]["counts"][0]) == (509, 247),
     "approval top 314, 168 first (54%)": (first[3]["total"], first[3]["counts"][0]) == (314, 168),
     "sankey games 6,170": len(p) == 6170,
+    "releases 2018: 8,160 games": sum(m["games"] for m in releases["months"] if m["month"].startswith("2018")) == 8160,
 }
 for k, ok in checks.items():
     print(("OK   " if ok else "FAIL ") + k)
 if not all(checks.values()):
     sys.exit("Some checks failed: compare your definitions with the docstring above.")
-print(f"Wrote {OUT}/histogram.json, composition.json, sankey.json")
+print(f"Wrote {OUT}/histogram.json, composition.json, sankey.json, releases.json")

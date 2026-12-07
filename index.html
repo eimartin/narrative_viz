@@ -22,6 +22,32 @@
     <p class="byline">By <b>Emma Martin</b> and <b>Raphael Allusson</b> · Data collected May 2019</p>
   </header>
 
+  <!-- ===================== INTRO CHART: RELEASES OVER TIME (not a numbered step) ===================== -->
+  <section class="context" aria-label="Steam releases over time">
+    <div class="copy">
+      <h2>[replace text here]</h2>
+      <p>[replace text here]</p>
+      <p class="how">Press Play to watch releases build up over time, or drag the slider to move through the years.</p>
+    </div>
+    <figure class="chart">
+      <h3 id="title0">As Steam loosened its screening, releases surged</h3>
+      <div class="rel-controls">
+        <button type="button" id="relPlay" aria-label="Play animation">▶ Play</button>
+        <button type="button" id="relRestart" aria-label="Restart from 2006">↺ Restart</button>
+        <span class="rel-speed" role="group" aria-label="Playback speed">
+          <button type="button" data-speed="1" aria-pressed="false">1×</button>
+          <button type="button" data-speed="2" aria-pressed="true">2×</button>
+          <button type="button" data-speed="4" aria-pressed="false">4×</button>
+        </span>
+        <input class="rel-scrub" id="relScrub" type="range" min="0" step="1" value="0" aria-label="Scrub through time">
+        <span class="rel-now" id="relNow"></span>
+      </div>
+      <div class="wrap"><div id="c0"></div></div>
+      <p class="unit">Games released on Steam each month, January 2006 to December 2018. The line is a 3-month average of
+        monthly releases. Data ends in May 2019; 2019 is left out because its months are incomplete. Counts are games in this dataset.</p>
+    </figure>
+  </section>
+
   <section class="stepper" aria-label="Findings">
     <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
 
@@ -121,6 +147,11 @@
     <b class="refs-head">Data reference</b>
     <p class="ref">Davis, N. (2019). <i>Steam Store Games (Clean dataset)</i> [Data Set]. Kaggle.
       <a href="https://www.kaggle.com/datasets/nikdavis/steam-store-games/">https://www.kaggle.com/datasets/nikdavis/steam-store-games/</a></p>
+    <b class="refs-head">References</b>
+    <p class="ref">Valve Corporation. (2012, August 30). <i>Valve launches Steam Greenlight</i> [Press release]. Steam.
+      <a href="https://store.steampowered.com/oldnews/8761">https://store.steampowered.com/oldnews/8761</a></p>
+    <p class="ref">Valve Corporation. (2017, June 6). Closing Greenlight today, Steam Direct launches June 13. <i>Steam News</i>.
+      <a href="https://steamcommunity.com/games/593110/announcements/detail/1265922321514182595">https://steamcommunity.com/games/593110/announcements/detail/1265922321514182595</a></p>
   </footer>
 
   <p class="load-error" id="loadError" role="alert" hidden>

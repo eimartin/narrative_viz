@@ -25,6 +25,23 @@ h1 { font: 800 clamp(38px, 6vw, 66px)/0.98 var(--sans); letter-spacing: -0.035em
 .byline { font: 13px/1.4 var(--sans); color: var(--gray); margin: 0; padding-top: 12px; border-top: 1px solid var(--ink); }
 .byline b { color: var(--ink); }
 
+/* ---------- Intro chart: releases over time (same two-column layout as the steps) ---------- */
+.context { max-width: 1200px; margin: 64px auto 0; padding: 0 var(--gutter); display: grid;
+  grid-template-columns: 280px 1fr; gap: 36px; align-items: center; }
+.rel-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; font: 13px var(--sans); }
+.rel-controls button { font: 700 13px var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--light);
+  padding: 5px 12px; cursor: pointer; }
+.rel-controls button:hover { border-color: var(--ink); }
+.rel-controls input:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.rel-controls #relPlay { background: var(--accent); color: #000; border-color: var(--accent); min-width: 74px; }
+.rel-controls #relPlay:hover { border-color: #000; }
+.rel-speed { display: inline-flex; }
+.rel-speed button { border-right-width: 0; padding: 5px 9px; }
+.rel-speed button:last-child { border-right-width: 1px; }
+.rel-speed button[aria-pressed="true"] { background: var(--faint); border-color: var(--ink); }
+.rel-scrub { flex: 1; min-width: 160px; accent-color: var(--accent); }
+.rel-now { font: 700 13px var(--sans); min-width: 230px; text-align: right; }
+
 /* ---------- Stepper ---------- */
 .stepper { max-width: 1200px; margin: 64px auto 0; padding: 0 var(--gutter); }
 .progress { display: flex; gap: 6px; margin-bottom: 34px; }
@@ -101,5 +118,5 @@ footer a { color: var(--ink); text-decoration: underline; overflow-wrap: break-w
 .load-error[hidden] { display: none; }
 
 @media (max-width: 860px) {
-  .step.active, .step.wide.active { grid-template-columns: 1fr; gap: 26px; }
+  .step.active, .step.wide.active, .context { grid-template-columns: 1fr; gap: 26px; }
 }
