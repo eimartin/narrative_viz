@@ -30,7 +30,7 @@ h1 { font: 800 clamp(38px, 6vw, 66px)/0.98 var(--sans); letter-spacing: -0.035em
 .progress { display: flex; gap: 6px; margin-bottom: 34px; }
 .progress span { flex: 1; height: 4px; background: var(--faint); }
 .progress span.on { background: var(--ink); }
-.step { display: none; grid-template-columns: 320px 1fr; gap: 52px; align-items: start; min-height: 540px; }
+.step { display: none; grid-template-columns: 320px 1fr; gap: 52px; align-items: center; min-height: 540px; }   /* chart sits centered against the text beside it */
 .step.active { display: grid; }
 .step.wide { grid-template-columns: 280px 1fr; gap: 36px; }
 .copy .count { font: 700 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin: 0 0 20px; }
