@@ -12,7 +12,7 @@ const PLURAL = {
 };
 
 export function drawComposition(comp) {
-  const W = 760, rowH = 82, m = { top: 4, right: 12, bottom: 44, left: 10 };
+  const W = 690, rowH = 74, m = { top: 4, right: 12, bottom: 44, left: 10 };
   const rows = comp.rows, H = m.top + rows.length * rowH + 16 + m.bottom;
   const DEFAULT = comp.groups[0];
   let order = comp.groups.slice();   // current stack order; order[0] sits on the left baseline
@@ -24,9 +24,9 @@ export function drawComposition(comp) {
 
   // row labels above each bar: bold name + total, then a gray explanation
   rows.forEach((r, i) => {
-    const t = svg.append('text').attr('x', m.left).attr('y', yOf(i) + 14).attr('font-size', 14);
+    const t = svg.append('text').attr('x', m.left).attr('y', yOf(i) + 14).attr('font-size', 13);
     t.append('tspan').attr('font-weight', 700).text(`${r.label} (${fmt(r.total)})`);
-    t.append('tspan').attr('fill', MUTED).attr('font-size', 12)
+    t.append('tspan').attr('fill', MUTED).attr('font-size', 11)
       .text(`   ${r.measure.toLowerCase()}: ${r.rule}`);
   });
   // thin rule between "All games" and the popularity rows
@@ -37,9 +37,9 @@ export function drawComposition(comp) {
   svg.append('g').attr('transform', `translate(0,${H - m.bottom + 4})`)
     .call(d3.axisBottom(x).ticks(4, '%').tickSize(0))
     .call(g => g.select('.domain').remove())
-    .call(g => g.selectAll('text').attr('fill', MUTED).attr('font-size', 13.4));   // axis sizes: see theme.js
+    .call(g => g.selectAll('text').attr('fill', MUTED).attr('font-size', 12));   // axis sizes: see theme.js
   svg.append('text').attr('x', (m.left + W - m.right) / 2).attr('y', H - 6).attr('text-anchor', 'middle')
-    .attr('font-size', 14.4).attr('fill', MUTED).text('Share of the games in each group');
+    .attr('font-size', 13).attr('fill', MUTED).text('Share of the games in each group');
 
   const segLayer = svg.append('g'), labelLayer = svg.append('g');
 
@@ -77,7 +77,7 @@ export function drawComposition(comp) {
     // percentage inside any segment wider than 7%
     labelLayer.selectAll('text').data(segs.filter(d => d.x1 - d.x0 > 0.07), d => d.row.key + d.group).join('text')
       .attr('x', d => (x(d.x0) + x(d.x1)) / 2).attr('y', d => yOf(d.i) + 46).attr('text-anchor', 'middle')
-      .attr('font-size', 13).attr('font-weight', 700).attr('pointer-events', 'none')
+      .attr('font-size', 12).attr('font-weight', 700).attr('pointer-events', 'none')
       .attr('fill', d => (d.group === '5th or later' ? '#fff' : INK))
       .text(d => pct(d.n, d.row.total));
 

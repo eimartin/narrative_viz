@@ -7,7 +7,7 @@ const plural = label => `${label} game${label === '1' ? '' : 's'}`;
 const owners = n => (n >= 1e6 ? `${n / 1e6}M+ owners` : `${n / 1e3}k+ owners`);
 
 export function drawHistogram(hist) {
-  const W = 760, H = 410, m = { top: 24, right: 10, bottom: 52, left: 62 };
+  const W = 690, H = 420, m = { top: 24, right: 10, bottom: 52, left: 62 };
   const svg = d3.select('#c1').append('svg').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('role', 'img').attr('aria-label', '76% of developers have one game on Steam');
 
@@ -19,9 +19,9 @@ export function drawHistogram(hist) {
     .call(d3.axisLeft(y).ticks(5).tickFormat(fmt).tickSize(-(W - m.left - m.right)))
     .call(g => g.select('.domain').remove())
     .call(g => g.selectAll('.tick line').attr('stroke', GRID))
-    .call(g => g.selectAll('.tick text').attr('fill', MUTED).attr('font-size', 13.4));   // axis sizes: see theme.js
+    .call(g => g.selectAll('.tick text').attr('fill', MUTED).attr('font-size', 12));   // axis sizes: see theme.js
   svg.append('text').attr('transform', `translate(14,${(m.top + H - m.bottom) / 2}) rotate(-90)`)
-    .attr('text-anchor', 'middle').attr('font-size', 14.4).attr('fill', MUTED).text('Number of developers');
+    .attr('text-anchor', 'middle').attr('font-size', 13).attr('fill', MUTED).text('Number of developers');
 
   // bars (touching, so it reads as a histogram)
   const bars = svg.append('g').selectAll('rect').data(hist.bins).join('rect')
@@ -37,7 +37,7 @@ export function drawHistogram(hist) {
   // count above each bar
   svg.append('g').selectAll('text').data(hist.bins).join('text')
     .attr('x', b => x(b.label) + x.bandwidth() / 2).attr('y', b => y(b.developers) - 7)
-    .attr('text-anchor', 'middle').attr('font-size', 13).attr('pointer-events', 'none')
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('pointer-events', 'none')
     .attr('font-weight', b => (b.label === '1' ? 700 : 400))
     .attr('fill', b => (b.label === '1' ? ACCENT_TEXT : INK))
     .text(b => fmt(b.developers));
@@ -45,14 +45,14 @@ export function drawHistogram(hist) {
   // bin labels + x-axis title
   svg.append('g').selectAll('text').data(hist.bins).join('text')
     .attr('x', b => x(b.label) + x.bandwidth() / 2).attr('y', H - m.bottom + 20)
-    .attr('text-anchor', 'middle').attr('font-size', 13.4).text(b => b.label);
+    .attr('text-anchor', 'middle').attr('font-size', 12).text(b => b.label);
   svg.append('text').attr('x', (m.left + W - m.right) / 2).attr('y', H - 8).attr('text-anchor', 'middle')
-    .attr('font-size', 14.4).attr('fill', MUTED).text("Developers grouped by how many games they've released");
+    .attr('font-size', 13).attr('fill', MUTED).text("Developers grouped by how many games they've released");
 
   // annotation next to bin "1"
   const first = hist.bins[0];
   svg.append('text').attr('x', x(first.label) + x.bandwidth() + 10).attr('y', y(first.developers) + 22)
-    .attr('font-size', 14).attr('font-weight', 700).attr('fill', ACCENT_TEXT)
+    .attr('font-size', 13).attr('font-weight', 700).attr('fill', ACCENT_TEXT)
     .text(`${pct(first.developers, hist.totalDevelopers)} of developers`);
 
   // tooltip on hover and focus (elaborate)

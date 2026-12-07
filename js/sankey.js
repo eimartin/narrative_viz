@@ -11,7 +11,7 @@ const BAND = '#a7bacc', BAND_FADED = '#ccd8e3', LABEL = '#000', HIGHLIGHT = '#66
 const NODE_SHADES = ['#1b2838', '#2a475e', '#3e5b74', '#55718a', '#6c88a0'];
 
 export function drawSankey(data) {
-  const W = 860, H = 520;
+  const W = 690, H = 500;
   const total = data.totalGames;
 
   // ---- build the graph: every path becomes two link segments sharing one path object ----
@@ -55,7 +55,7 @@ export function drawSankey(data) {
   // column headings
   [['RELEASE ORDER', 120, 'start'], ['PRICE', W / 2, 'middle'], ['AVERAGE PLAYTIME', W - 110, 'end']].forEach(([t, x, anchor]) =>
     svg.append('text').attr('x', x).attr('y', 14).attr('text-anchor', anchor)
-      .attr('font-size', 15).attr('font-weight', 700).attr('fill', LABEL).text(t));   // axis-title size: see theme.js
+      .attr('font-size', 13).attr('font-weight', 700).attr('fill', LABEL).text(t));   // axis-title size: see theme.js
 
   // DOM order sets Tab order: the 14 nodes first, then the bands, then the labels on top.
   const nodeG = svg.append('g').selectAll('g').data(graph.nodes).join('g').attr('class', 'node')
@@ -116,7 +116,7 @@ export function drawSankey(data) {
 
   // labels: release order to the left of column 0, price and playtime to the right; clickable like the node
   const labels = svg.append('g').selectAll('text').data(graph.nodes).join('text').attr('class', 'node-label')
-    .attr('font-size', 13).attr('fill', LABEL)
+    .attr('font-size', 12).attr('fill', LABEL)
     .attr('text-anchor', d => (d.column === 0 ? 'end' : 'start')).text(d => d.id)
     .on('click', (event, d) => toggle(d.id));
 
