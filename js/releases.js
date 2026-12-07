@@ -2,7 +2,7 @@
 // Faint line = actual count each month; dark line = rolling 3-month average (each month averaged with its neighbours).
 // Play / pause / restart, three speeds and a scrub slider. Animated with requestAnimationFrame.
 import { ACCENT, INK, MUTED, GRID, fmt } from './theme.js';
-import { showTip, hideTip } from './tooltip.js';
+import { hideTip } from './tooltip.js';
 
 const LINE = '#2a475e';   // rolling 3-month average
 const RAW = '#a7bacc';    // actual monthly counts (faint, behind the average)
@@ -110,6 +110,20 @@ export function drawReleases(rel) {
   // ---- tooltip: hover anywhere over the plot to see the nearest month the line has reached
   const tip = d3.select('#tip0'), wrap = tip.node().parentNode;
   const bisect = d3.bisector(d => d.date).center;
+  // Keep the tooltip off the lines: put it beside the hover rule (right of it in the left half of the chart,
+  // left of it in the right half), and above or below depending on where the line is at that month:
+  // near the bottom of the plot when the line is high, below the key when the line is low.
+  function placeTip(d, html) {
+    tip.html(html).attr('hidden', null);
+    const k = svg.node().getBoundingClientRect().width / W;   // viewBox units -> page pixels
+    const tw = tip.node().offsetWidth, th = tip.node().offsetHeight, gap = 12;
+    const rx = x(d.date) * k;
+    const left = x(d.date) > (m.left + W - m.right) / 2 ? rx - gap - tw : rx + gap;
+    const top = y(d.avg) < (m.top + H - m.bottom) / 2
+      ? (H - m.bottom) * k - th - 8      // line is high: tuck the box near the x-axis
+      : (m.top + 64) * k;                // line is low: top of the plot, just under the key
+    tip.style('left', `${Math.max(0, Math.min(left, wrap.clientWidth - tw))}px`).style('top', `${top}px`);
+  }
   svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', W - m.left - m.right).attr('height', H - m.top - m.bottom)
     .attr('fill', 'transparent')
     .on('mousemove', event => {
@@ -118,8 +132,7 @@ export function drawReleases(rel) {
       const d = data[i];
       hover.style('display', null).select('line').attr('x1', x(d.date)).attr('x2', x(d.date));
       hoverDot.attr('cx', x(d.date)).attr('cy', y(d.avg));
-      const [px, py] = d3.pointer(event, wrap);                 // in page pixels, for the tooltip box
-      showTip(tip, px, py, `<b>${fmtMonth(d.date)}</b>${fmt(d.games)} games released this month<br>` +
+      placeTip(d, `<b>${fmtMonth(d.date)}</b>${fmt(d.games)} games released this month<br>` +
         `Rolling average (${windowLabel(i)}): ${fmt(Math.round(d.avg))} a month`);
     })
     .on('mouseleave', () => { hover.style('display', 'none'); hideTip(tip); });
