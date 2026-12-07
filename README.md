@@ -1,8 +1,8 @@
 # Can New Developers Make a Standout Game on Steam?
 
 A one-page narrative visualization built with D3. It asks if Steam's most popular games come from
-established developers or from first-timers. It has three visualizations: a histogram, a set of 100% stacked bars,
-and an interactive Sankey diagram.
+established developers or from first-timers. It opens with an animated line chart of Steam releases over time,
+then walks through three steps: a histogram, a set of 100% stacked bars, and an interactive Sankey diagram.
 
 By Emma Martin and Raphael Allusson.
 
@@ -29,15 +29,15 @@ Then open http://localhost:8000.
 
 ## Rebuild the data (optional)
 
-The three files in `data/` are already generated. To recreate them from the raw CSV:
+The four files in `data/` are already generated. To recreate them from the raw CSV:
 
 ```bash
 pip install pandas
 python scripts/prep_data.py "raw data/steam.csv.zip" data
 ```
 
-pandas reads the zip directly. The script runs eight checks against the numbers quoted on the page and should
-print `OK` eight times. If any check fails, the definitions have changed. The docstring at the top of
+pandas reads the zip directly. The script runs nine checks against the numbers quoted on the page and should
+print `OK` nine times. If any check fails, the definitions have changed. The docstring at the top of
 `prep_data.py` lists every definition.
 
 ## Key definitions
@@ -49,6 +49,9 @@ print `OK` eight times. If any check fails, the definitions have changed. The do
 - **Most-played games:** 20+ hours average playtime. A playtime of 0 means no data, not zero hours.
 - **Highest-rated games:** at least 95% positive reviews with at least 500 reviews.
 - **Price:** the original (non-sale) price in pounds (GBP) when the data was collected.
+- **Releases per month:** games in the dataset whose release date falls in that month, shown as a 3-month
+  centered average. The chart covers January 2006 to December 2018; 2019 is left out because the data ends in
+  May 2019.
 
 ## Files
 
@@ -56,6 +59,7 @@ print `OK` eight times. If any check fails, the definitions have changed. The do
 index.html          page text and layout
 css/style.css       all styling
 js/main.js          loads the data and draws each chart
+js/releases.js      intro: animated releases per month, 2006–2018, with play / speed / slider controls
 js/histogram.js     step 1: developers by number of games
 js/composition.js   step 2: release-order mix of all games vs. the most popular games
 js/sankey.js        step 3: release order → price → playtime
@@ -63,9 +67,18 @@ js/stepper.js       Back / Next and arrow-key navigation
 js/tooltip.js       shared tooltip (mouse and keyboard)
 js/theme.js         shared colors and number formats
 scripts/prep_data.py  turns steam.csv into the JSON files in data/
-data/               generated JSON (histogram, composition, sankey)
+data/               generated JSON (releases, histogram, composition, sankey)
 raw data/           the source CSV, zipped
 ```
+
+## Sources for the Steam policy dates
+
+The release chart marks two Steam policy changes:
+
+- Valve Corporation. (2012, August 30). *Valve launches Steam Greenlight* [Press release]. Steam.
+  https://store.steampowered.com/oldnews/8761
+- Valve Corporation. (2017, June 6). Closing Greenlight today, Steam Direct launches June 13. *Steam News*.
+  https://steamcommunity.com/games/593110/announcements/detail/1265922321514182595
 
 ## Libraries
 
