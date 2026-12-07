@@ -17,7 +17,7 @@ export function drawReleases(rel) {
 
   const svg = d3.select('#c0').append('svg').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('role', 'img')
-    .attr('aria-label', 'Line chart of monthly Steam releases from 2006 to 2018, with each month's count and a rolling 3-month average. Releases rise sharply after 2014 and again after June 2017.');
+    .attr('aria-label', "Line chart of monthly Steam releases from 2006 to 2018, with each month's count and a rolling 3-month average. Releases rise sharply after 2014 and again after June 2017.");
   const x = d3.scaleTime().domain(d3.extent(data, d => d.date)).range([m.left, W - m.right]);
   const y = d3.scaleLinear().domain([0, 850]).range([H - m.bottom, m.top]);
 
