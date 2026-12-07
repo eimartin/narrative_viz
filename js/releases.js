@@ -94,14 +94,22 @@ export function drawReleases(rel) {
     playBtn.text(pos >= N - 1 ? '▶ Replay' : '▶ Play');
   });
 
-  // pause when the reader moves to another step
-  const step = document.getElementById('c0').closest('.step');
-  new MutationObserver(() => { if (playing && !step.classList.contains('active')) setPlaying(false); })
-    .observe(step, { attributes: true, attributeFilter: ['class'] });
-
-  // reduced motion: show the finished chart, no animation until asked
+  // Autoplay from Jan 2006 when the page loads and whenever the reader comes back to this step;
+  // pause when they move to another step.
+  // Reduced motion: show the finished chart and never autoplay (Play / Replay still work).
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  pos = reduce ? N - 1 : 0;
-  render();
-  if (reduce) playBtn.text('▶ Replay');
+  const step = document.getElementById('c0').closest('.step');
+  let wasActive = step.classList.contains('active');
+  function autoplay() {
+    if (reduce) { pos = N - 1; render(); setPlaying(false); return; }
+    pos = 0; render(); setPlaying(true);
+  }
+  new MutationObserver(() => {
+    const active = step.classList.contains('active');
+    if (active && !wasActive) autoplay();
+    if (!active && playing) setPlaying(false);
+    wasActive = active;
+  }).observe(step, { attributes: true, attributeFilter: ['class'] });
+
+  if (wasActive) autoplay(); else { pos = reduce ? N - 1 : 0; render(); setPlaying(false); }
 }

@@ -19,6 +19,7 @@ export function initStepper() {
 
   document.querySelectorAll('.next').forEach(b => b.addEventListener('click', () => show(current + 1, true)));
   document.querySelectorAll('.back').forEach(b => b.addEventListener('click', () => show(current - 1, true)));
+  document.querySelectorAll('.start-over').forEach(b => b.addEventListener('click', () => show(0, true)));
 
   document.addEventListener('keydown', e => {
     // arrow keys inside a chart or the key move nodes / focus, not steps

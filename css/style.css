@@ -58,7 +58,7 @@ h1 { font: 800 clamp(38px, 6vw, 66px)/0.98 var(--sans); letter-spacing: -0.035em
 .copy ol li { margin-bottom: 8px; }
 .buttons { display: flex; gap: 22px; margin-top: 26px; align-items: center; }
 .buttons button { font: 700 16px/1 var(--sans); background: none; border: 0; padding: 0 0 4px; cursor: pointer; color: var(--ink); border-bottom: 2px solid var(--ink); }
-.buttons button.next { color: var(--accent-text); border-color: var(--accent); }
+.buttons button.next, .buttons button.start-over { color: var(--accent-text); border-color: var(--accent); }
 .buttons button[hidden] { display: none; }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
