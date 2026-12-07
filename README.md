@@ -49,8 +49,8 @@ print `OK` nine times. If any check fails, the definitions have changed. The doc
 - **Most-played games:** 20+ hours average playtime. A playtime of 0 means no data, not zero hours.
 - **Highest-rated games:** at least 95% positive reviews with at least 500 reviews.
 - **Price:** the original (non-sale) price in pounds (GBP) when the data was collected.
-- **Releases per month:** games in the dataset whose release date falls in that month, shown as a 3-month
-  centered average. The chart covers January 2006 to December 2018; 2019 is left out because the data ends in
+- **Releases per month:** games in the dataset whose release date falls in that month. The chart shows
+  the actual monthly count as a faint line and a rolling (centered) 3-month average as a dark line. The chart covers January 2006 to December 2018; 2019 is left out because the data ends in
   May 2019.
 
 ## Files
@@ -79,6 +79,11 @@ The release chart marks two Steam policy changes:
   https://store.steampowered.com/oldnews/8761
 - Valve Corporation. (2017, June 6). Closing Greenlight today, Steam Direct launches June 13. *Steam News*.
   https://steamcommunity.com/games/593110/announcements/detail/1265922321514182595
+
+## Other references
+
+- SteamDB. (n.d.). *Steam game release summary by year*. Retrieved December 2026, from
+  https://steamdb.info/stats/releases/
 
 ## Libraries
 
