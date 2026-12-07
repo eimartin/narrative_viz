@@ -1,4 +1,4 @@
-// Step 1: histogram of developers by number of games on Steam (doubling bins).
+// Step 2: histogram of developers by number of games on Steam (doubling bins).
 import { bindTip } from './tooltip.js';
 import { ACCENT, ACCENT_TEXT, INK, MUTED, GRID, fmt, pct } from './theme.js';
 
@@ -19,9 +19,9 @@ export function drawHistogram(hist) {
     .call(d3.axisLeft(y).ticks(5).tickFormat(fmt).tickSize(-(W - m.left - m.right)))
     .call(g => g.select('.domain').remove())
     .call(g => g.selectAll('.tick line').attr('stroke', GRID))
-    .call(g => g.selectAll('.tick text').attr('fill', MUTED).attr('font-size', 11));
+    .call(g => g.selectAll('.tick text').attr('fill', MUTED).attr('font-size', 13.4));   // axis sizes: see theme.js
   svg.append('text').attr('transform', `translate(14,${(m.top + H - m.bottom) / 2}) rotate(-90)`)
-    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', MUTED).text('Number of developers');
+    .attr('text-anchor', 'middle').attr('font-size', 14.4).attr('fill', MUTED).text('Number of developers');
 
   // bars (touching, so it reads as a histogram)
   const bars = svg.append('g').selectAll('rect').data(hist.bins).join('rect')
@@ -45,9 +45,9 @@ export function drawHistogram(hist) {
   // bin labels + x-axis title
   svg.append('g').selectAll('text').data(hist.bins).join('text')
     .attr('x', b => x(b.label) + x.bandwidth() / 2).attr('y', H - m.bottom + 20)
-    .attr('text-anchor', 'middle').attr('font-size', 13).text(b => b.label);
+    .attr('text-anchor', 'middle').attr('font-size', 13.4).text(b => b.label);
   svg.append('text').attr('x', (m.left + W - m.right) / 2).attr('y', H - 8).attr('text-anchor', 'middle')
-    .attr('font-size', 12).attr('fill', MUTED).text("Developers grouped by how many games they've released");
+    .attr('font-size', 14.4).attr('fill', MUTED).text("Developers grouped by how many games they've released");
 
   // annotation next to bin "1"
   const first = hist.bins[0];

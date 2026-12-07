@@ -1,8 +1,8 @@
 # Can New Developers Make a Standout Game on Steam?
 
 A one-page narrative visualization built with D3. It asks if Steam's most popular games come from
-established developers or from first-timers. It opens with an animated line chart of Steam releases over time,
-then walks through three steps: a histogram, a set of 100% stacked bars, and an interactive Sankey diagram.
+established developers or from first-timers. It is a four-step slideshow: an animated line chart of Steam releases
+over time, a histogram, a set of 100% stacked bars, and an interactive Sankey diagram.
 
 By Emma Martin and Raphael Allusson.
 
@@ -59,10 +59,10 @@ print `OK` nine times. If any check fails, the definitions have changed. The doc
 index.html          page text and layout
 css/style.css       all styling
 js/main.js          loads the data and draws each chart
-js/releases.js      intro: animated releases per month, 2006–2018, with play / speed / slider controls
-js/histogram.js     step 1: developers by number of games
-js/composition.js   step 2: release-order mix of all games vs. the most popular games
-js/sankey.js        step 3: release order → price → playtime
+js/releases.js      step 1: animated releases per month, 2006–2018, with play / speed / slider controls
+js/histogram.js     step 2: developers by number of games
+js/composition.js   step 3: release-order mix of all games vs. the most popular games
+js/sankey.js        step 4: release order → price → playtime
 js/stepper.js       Back / Next and arrow-key navigation
 js/tooltip.js       shared tooltip (mouse and keyboard)
 js/theme.js         shared colors and number formats

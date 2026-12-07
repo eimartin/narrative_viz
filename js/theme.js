@@ -14,5 +14,8 @@ export const GROUP_COLOR = {
   '5th or later': '#2a475e',
 };
 
+// Axis text should look the same size on every chart: about 12px for tick labels and 13px for axis titles
+// on screen. Each SVG has a different viewBox width and is drawn into a different column width, so the
+// font-size each chart uses is that target divided by how much its SVG is scaled down (at desktop width).
 export const fmt = d3.format(',');
 export const pct = (a, b) => `${Math.round((a / b) * 100)}%`;

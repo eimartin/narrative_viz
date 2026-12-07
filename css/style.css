@@ -25,9 +25,7 @@ h1 { font: 800 clamp(38px, 6vw, 66px)/0.98 var(--sans); letter-spacing: -0.035em
 .byline { font: 13px/1.4 var(--sans); color: var(--gray); margin: 0; padding-top: 12px; border-top: 1px solid var(--ink); }
 .byline b { color: var(--ink); }
 
-/* ---------- Intro chart: releases over time (same two-column layout as the steps) ---------- */
-.context { max-width: 1200px; margin: 64px auto 0; padding: 0 var(--gutter); display: grid;
-  grid-template-columns: 280px 1fr; gap: 36px; align-items: center; }
+/* ---------- Step 1: releases over time ---------- */
 .rel-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; font: 13px var(--sans); }
 .rel-controls button { font: 700 13px var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--light);
   padding: 5px 12px; cursor: pointer; }
@@ -118,5 +116,5 @@ footer a { color: var(--ink); text-decoration: underline; overflow-wrap: break-w
 .load-error[hidden] { display: none; }
 
 @media (max-width: 860px) {
-  .step.active, .step.wide.active, .context { grid-template-columns: 1fr; gap: 26px; }
+  .step.active, .step.wide.active { grid-template-columns: 1fr; gap: 26px; }
 }

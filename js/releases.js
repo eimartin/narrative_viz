@@ -1,4 +1,4 @@
-// Intro chart: animated line of games released per month, 2006–2018, with Steam policy events.
+// Step 1: animated line of games released per month, 2006–2018, with Steam policy events.
 // Play / pause / restart, three speeds and a scrub slider. Animated with requestAnimationFrame.
 import { ACCENT, INK, MUTED, GRID, fmt } from './theme.js';
 
@@ -6,7 +6,7 @@ const LINE = '#2a475e';
 const MONTHS_PER_SEC = 12;   // 1× = one year per second (about 13 s for the whole chart)
 
 export function drawReleases(rel) {
-  const W = 920, H = 400, m = { top: 20, right: 24, bottom: 34, left: 52 };
+  const W = 920, H = 420, m = { top: 20, right: 24, bottom: 64, left: 76 };
   const parse = d3.timeParse('%Y-%m'), fmtMonth = d3.timeFormat('%b %Y');
   const data = rel.months.map(d => ({ ...d, date: parse(d.month) }));
   const events = rel.events.map(e => ({ ...e, date: parse(e.date) }));
@@ -23,24 +23,26 @@ export function drawReleases(rel) {
     .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.left - m.right)).tickFormat(fmt))
     .call(g => g.select('.domain').remove())
     .call(g => g.selectAll('line').attr('stroke', GRID))
-    .call(g => g.selectAll('text').attr('fill', MUTED).attr('font-size', 12));
+    .call(g => g.selectAll('text').attr('fill', MUTED).attr('font-size', 15));   // axis sizes: see theme.js
   svg.append('g').attr('transform', `translate(0,${H - m.bottom})`)
     .call(d3.axisBottom(x).ticks(d3.timeYear.every(1)).tickFormat(d3.timeFormat('%Y')).tickSizeOuter(0))
     .call(g => g.select('.domain').attr('stroke', INK))
-    .call(g => g.selectAll('text').attr('fill', MUTED).attr('font-size', 12));
-  svg.append('text').attr('transform', 'rotate(-90)').attr('x', -(m.top + (H - m.top - m.bottom) / 2)).attr('y', 14)
-    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', MUTED).text('Games released per month');
+    .call(g => g.selectAll('text').attr('fill', MUTED).attr('font-size', 15));
+  svg.append('text').attr('transform', 'rotate(-90)').attr('x', -(m.top + (H - m.top - m.bottom) / 2)).attr('y', 18)
+    .attr('text-anchor', 'middle').attr('font-size', 16).attr('fill', MUTED).text('Games released per month');
+  svg.append('text').attr('x', (m.left + W - m.right) / 2).attr('y', H - 10)
+    .attr('text-anchor', 'middle').attr('font-size', 16).attr('fill', MUTED).text('Year');
 
   // event markers: hidden until the playhead reaches them
   const ev = svg.append('g').selectAll('g').data(events).join('g').attr('opacity', 0);
   ev.append('line').attr('x1', d => x(d.date)).attr('x2', d => x(d.date)).attr('y1', m.top).attr('y2', H - m.bottom)
     .attr('stroke', ACCENT).attr('stroke-width', 2).attr('stroke-dasharray', '2 4');
   const evText = ev.append('text').attr('y', (d, i) => (i === 0 ? y(330) : y(800)))
-    .attr('text-anchor', 'end').attr('fill', INK).attr('font-size', 12);
+    .attr('text-anchor', 'end').attr('fill', INK).attr('font-size', 14);
   const lx = d => x(d.date) - 8;
   evText.append('tspan').attr('x', lx).attr('font-weight', 700).text(d => fmtMonth(d.date));
-  evText.append('tspan').attr('x', lx).attr('dy', 16).text(d => d.label);
-  evText.append('tspan').attr('x', lx).attr('dy', 16).attr('fill', MUTED).text(d => d.detail);
+  evText.append('tspan').attr('x', lx).attr('dy', 18).text(d => d.label);
+  evText.append('tspan').attr('x', lx).attr('dy', 18).attr('fill', MUTED).text(d => d.detail);
 
   const lineAvg = d3.line().x(d => x(d.date)).y(d => y(d.avg)).curve(d3.curveMonotoneX);
   const avgPath = svg.append('path').attr('fill', 'none').attr('stroke', LINE).attr('stroke-width', 2.6);
@@ -91,6 +93,11 @@ export function drawReleases(rel) {
     setPlaying(false); pos = +this.value; render();
     playBtn.text(pos >= N - 1 ? '▶ Replay' : '▶ Play');
   });
+
+  // pause when the reader moves to another step
+  const step = document.getElementById('c0').closest('.step');
+  new MutationObserver(() => { if (playing && !step.classList.contains('active')) setPlaying(false); })
+    .observe(step, { attributes: true, attributeFilter: ['class'] });
 
   // reduced motion: show the finished chart, no animation until asked
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

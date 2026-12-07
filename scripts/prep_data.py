@@ -5,10 +5,10 @@ Usage:
     python prep_data.py path/to/steam.csv  [output_folder]
 
 Outputs (in output_folder, default ./data):
-    histogram.json    developers per catalog-size bin (step 1)
-    composition.json  release-order mix of all games vs. top games, plus cutoff variants (step 2)
-    sankey.json       release order -> price -> playtime paths, games with playtime data only (step 3)
-    releases.json     games released per month, 2006-2018, with Steam policy events (intro chart)
+    histogram.json    developers per catalog-size bin (step 2)
+    composition.json  release-order mix of all games vs. top games, plus cutoff variants (step 3)
+    sankey.json       release order -> price -> playtime paths, games with playtime data only (step 4)
+    releases.json     games released per month, 2006-2018, with Steam policy events (step 1)
 
 Definitions (keep these identical everywhere on the page and in the write-up):
     developer      first name listed in the `developer` column (blank -> "Unknown developer")
@@ -61,7 +61,7 @@ def mix(mask=None):
     counts = s["order_group"].value_counts().reindex(ORDER).fillna(0).astype(int)
     return {"total": int(counts.sum()), "counts": counts.tolist()}
 
-# ---------- step 1: histogram of developers by catalog size (doubling bins) ----------
+# ---------- step 2: histogram of developers by catalog size (doubling bins) ----------
 BINS = [0, 1, 2, 4, 8, 16, float("inf")]
 BIN_LABELS = ["1", "2", "3–4", "5–8", "9–16", "17+"]
 dev_bins = pd.cut(catalog, BINS, labels=BIN_LABELS).value_counts().reindex(BIN_LABELS)
@@ -78,7 +78,7 @@ for b in histogram["bins"]:
     top = ranked[ranked["bin"] == b["label"]].drop_duplicates("dev").head(3)
     b["examples"] = [{"name": r["name"], "dev": r["dev"], "owners": int(r["owners_low"])} for _, r in top.iterrows()]
 
-# ---------- step 2: release-order composition, all games vs. top games ----------
+# ---------- step 3: release-order composition, all games vs. top games ----------
 composition = {
     "groups": ORDER,
     "rows": [{"key": "all", "label": "All games", "measure": "For comparison", "rule": "every game in the dataset", **mix()}]
@@ -99,7 +99,7 @@ composition = {
     ],
 }
 
-# ---------- step 3: Sankey, release order -> price -> playtime (games with playtime data) ----------
+# ---------- step 4: Sankey, release order -> price -> playtime (games with playtime data) ----------
 # Prices in the dataset are in GBP: the original (non-sale) price when the data was collected (May 2019).
 PRICE = ["Free", "£0.01–4.99", "£5–9.99", "£10–19.99", "£20+"]
 PLAY = ["Under 1 hr", "1–5 hrs", "5–20 hrs", "20–100 hrs", "100+ hrs"]
@@ -118,7 +118,7 @@ for g in ORDER:
             if v: paths.append({"order": g, "price": x, "play": y, "value": v})
 sankey = {"totalGames": int(len(p)), "groups": ORDER, "prices": PRICE, "playtimes": PLAY, "nodes": nodes, "paths": paths}
 
-# ---------- releases.json: games released per month, Jan 2006 - Dec 2018 (context chart) ----------
+# ---------- releases.json: games released per month, Jan 2006 - Dec 2018 (step 1) ----------
 # 2019 is excluded because the data ends in May 2019 and its months are incomplete.
 months = pd.period_range("2006-01", "2018-12", freq="M")
 per_month = d["release_date"].dt.to_period("M").value_counts().reindex(months, fill_value=0)

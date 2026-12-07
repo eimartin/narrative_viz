@@ -1,4 +1,4 @@
-// Step 3: Sankey of release order → price → average playtime (games with playtime data).
+// Step 4: Sankey of release order → price → average playtime (games with playtime data).
 // Click any node to highlight every path through it; drag nodes (or ArrowUp/Down) to compare.
 import { bindTip, showTip, showTipBeside, hideTip } from './tooltip.js';
 import { fmt, pct } from './theme.js';
@@ -55,7 +55,7 @@ export function drawSankey(data) {
   // column headings
   [['RELEASE ORDER', 120, 'start'], ['PRICE', W / 2, 'middle'], ['AVERAGE PLAYTIME', W - 110, 'end']].forEach(([t, x, anchor]) =>
     svg.append('text').attr('x', x).attr('y', 14).attr('text-anchor', anchor)
-      .attr('font-size', 11).attr('font-weight', 700).attr('fill', LABEL).text(t));
+      .attr('font-size', 15).attr('font-weight', 700).attr('fill', LABEL).text(t));   // axis-title size: see theme.js
 
   // DOM order sets Tab order: the 14 nodes first, then the bands, then the labels on top.
   const nodeG = svg.append('g').selectAll('g').data(graph.nodes).join('g').attr('class', 'node')

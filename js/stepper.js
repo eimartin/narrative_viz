@@ -23,7 +23,7 @@ export function initStepper() {
   document.addEventListener('keydown', e => {
     // arrow keys inside a chart or the key move nodes / focus, not steps
     if (e.target.closest && (e.target.closest('svg') || e.target.closest('.key'))) return;
-    // the intro chart's slider uses arrow keys to scrub
+    // step 1's slider uses arrow keys to scrub
     if (e.target.tagName === 'INPUT') return;
     if (e.key === 'ArrowRight') show(current + 1);
     if (e.key === 'ArrowLeft') show(current - 1);

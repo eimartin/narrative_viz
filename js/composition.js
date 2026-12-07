@@ -1,4 +1,4 @@
-// Step 2: 100% stacked bars, release-order mix of all games vs. the three groups of top games.
+// Step 3: 100% stacked bars, release-order mix of all games vs. the three groups of top games.
 // Clicking a group in the key moves it to the left baseline (reconfigure).
 import { bindTip } from './tooltip.js';
 import { INK, MUTED, GROUP_COLOR, fmt, pct } from './theme.js';
@@ -37,9 +37,9 @@ export function drawComposition(comp) {
   svg.append('g').attr('transform', `translate(0,${H - m.bottom + 4})`)
     .call(d3.axisBottom(x).ticks(4, '%').tickSize(0))
     .call(g => g.select('.domain').remove())
-    .call(g => g.selectAll('text').attr('fill', MUTED).attr('font-size', 11));
+    .call(g => g.selectAll('text').attr('fill', MUTED).attr('font-size', 13.4));   // axis sizes: see theme.js
   svg.append('text').attr('x', (m.left + W - m.right) / 2).attr('y', H - 6).attr('text-anchor', 'middle')
-    .attr('font-size', 12).attr('fill', MUTED).text('Share of the games in each group');
+    .attr('font-size', 14.4).attr('fill', MUTED).text('Share of the games in each group');
 
   const segLayer = svg.append('g'), labelLayer = svg.append('g');
 

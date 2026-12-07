@@ -22,46 +22,48 @@
     <p class="byline">By <b>Emma Martin</b> and <b>Raphael Allusson</b> · Data collected May 2019</p>
   </header>
 
-  <!-- ===================== INTRO CHART: RELEASES OVER TIME (not a numbered step) ===================== -->
-  <section class="context" aria-label="Steam releases over time">
-    <div class="copy">
-      <h2>[replace text here]</h2>
-      <p>[replace text here]</p>
-      <p class="how">Press Play to watch releases build up over time, or drag the slider to move through the years.</p>
-    </div>
-    <figure class="chart">
-      <h3 id="title0">As Steam loosened its screening, releases surged</h3>
-      <div class="rel-controls">
-        <button type="button" id="relPlay" aria-label="Play animation">▶ Play</button>
-        <button type="button" id="relRestart" aria-label="Restart from 2006">↺ Restart</button>
-        <span class="rel-speed" role="group" aria-label="Playback speed">
-          <button type="button" data-speed="1" aria-pressed="false">1×</button>
-          <button type="button" data-speed="2" aria-pressed="true">2×</button>
-          <button type="button" data-speed="4" aria-pressed="false">4×</button>
-        </span>
-        <input class="rel-scrub" id="relScrub" type="range" min="0" step="1" value="0" aria-label="Scrub through time">
-        <span class="rel-now" id="relNow"></span>
-      </div>
-      <div class="wrap"><div id="c0"></div></div>
-      <p class="unit">Games released on Steam each month, January 2006 to December 2018. The line is a 3-month average of
-        monthly releases. Data ends in May 2019; 2019 is left out because its months are incomplete. Counts are games in this dataset.</p>
-    </figure>
-  </section>
-
   <section class="stepper" aria-label="Findings">
-    <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+    <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
 
-    <!-- ===================== STEP 1: OVERVIEW ===================== -->
-    <article class="step active" aria-label="Step 1 of 3">
+    <!-- ===================== STEP 1: RELEASES OVER TIME ===================== -->
+    <article class="step wide active" aria-label="Step 1 of 4">
       <div class="copy">
-        <p class="count" tabindex="-1">1 of 3</p>
+        <p class="count" tabindex="-1">1 of 4</p>
+        <h2>[replace text here]</h2>
+        <p>[replace text here]</p>
+        <p class="how">Press Play to watch releases build up over time, or drag the slider to move through the years.</p>
+        <div class="buttons"><button type="button" class="back" hidden>← Back</button><button type="button" class="next">Next →</button></div>
+      </div>
+      <figure class="chart">
+        <h3 id="title0">As Steam loosened its screening, releases surged</h3>
+        <div class="rel-controls">
+          <button type="button" id="relPlay" aria-label="Play animation">▶ Play</button>
+          <button type="button" id="relRestart" aria-label="Restart from 2006">↺ Restart</button>
+          <span class="rel-speed" role="group" aria-label="Playback speed">
+            <button type="button" data-speed="1" aria-pressed="false">1×</button>
+            <button type="button" data-speed="2" aria-pressed="true">2×</button>
+            <button type="button" data-speed="4" aria-pressed="false">4×</button>
+          </span>
+          <input class="rel-scrub" id="relScrub" type="range" min="0" step="1" value="0" aria-label="Scrub through time">
+          <span class="rel-now" id="relNow"></span>
+        </div>
+        <div class="wrap"><div id="c0"></div></div>
+        <p class="unit">Games released on Steam each month, January 2006 to December 2018. The line is a 3-month average of
+          monthly releases. Data ends in May 2019; 2019 is left out because its months are incomplete. Counts are games in this dataset.</p>
+      </figure>
+    </article>
+
+    <!-- ===================== STEP 2: OVERVIEW ===================== -->
+    <article class="step" aria-label="Step 2 of 4">
+      <div class="copy">
+        <p class="count" tabindex="-1">2 of 4</p>
         <h2>Lots of first-time developers</h2>
         <p>76% of developers on Steam had only released one game as of May 2019. Steam started growing rapidly, and its marketplace is flooded with
           games from first-time developers. For a new developer, this meant releasing into a crowd of other newcomers, afraid most players will never
           discover their game. Out of the 16,565 developers in the dataset, 12,591 have exactly one game on Steam.</p>
         <p>But have some of these first releases still become popular despite this competition?</p>
         <p class="how">Click a bar to see that group's most-owned games. Hover over or tab to a bar for details.</p>
-        <div class="buttons"><button type="button" class="back" hidden>← Back</button><button type="button" class="next">Next →</button></div>
+        <div class="buttons"><button type="button" class="back">← Back</button><button type="button" class="next">Next →</button></div>
       </div>
       <figure class="chart">
         <h3 id="title1">Most Steam developers have released one game</h3>
@@ -71,10 +73,10 @@
       </figure>
     </article>
 
-    <!-- ===================== STEP 2: MAIN CLAIM ===================== -->
-    <article class="step" aria-label="Step 2 of 3">
+    <!-- ===================== STEP 3: MAIN CLAIM ===================== -->
+    <article class="step" aria-label="Step 3 of 4">
       <div class="copy">
-        <p class="count" tabindex="-1">2 of 3</p>
+        <p class="count" tabindex="-1">3 of 4</p>
         <h2>First games can be hits</h2>
         <p>First releases do become popular, although slightly less often than their share of all games would suggest.
           Developer’s first games make up 50% of the most owned games, 49% of the most-played games, and 54% of the
@@ -97,10 +99,10 @@
       </figure>
     </article>
 
-    <!-- ===================== STEP 3: EXPLORE ===================== -->
-    <article class="step wide" aria-label="Step 3 of 3">
+    <!-- ===================== STEP 4: EXPLORE ===================== -->
+    <article class="step wide" aria-label="Step 4 of 4">
       <div class="copy">
-        <p class="count" tabindex="-1">3 of 3</p>
+        <p class="count" tabindex="-1">4 of 4</p>
         <h2>Your turn!</h2>
         <p>Follow games from their place in a developer's lineup, to their price, to their average playtime. Price is one of the few
           aspects a developer can fully control while playtime is up to their audience. Looking at the connection between price, playtime, 
@@ -142,7 +144,7 @@
       <li>Developer = first developer listed. Release order = rank of a game's release date among that developer's
         games (same-day ties broken by dataset order; counting every debut-day game as a first game changes the
         results by 2 points or less).</li>
-      <li>Developer catalog sizes are highly skewed, so step 1 uses logarithmic (doubling) bins (Newman, 2005).</li>
+      <li>Developer catalog sizes are highly skewed, so step 2 uses logarithmic (doubling) bins (Newman, 2005).</li>
     </ul>
     <b class="refs-head">Data reference</b>
     <p class="ref">Davis, N. (2019). <i>Steam Store Games (Clean dataset)</i> [Data Set]. Kaggle.
