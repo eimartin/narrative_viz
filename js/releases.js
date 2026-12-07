@@ -1,6 +1,7 @@
 // Step 1: animated line of games released per month, 2006–2018, with Steam policy events.
 // Play / pause / restart, three speeds and a scrub slider. Animated with requestAnimationFrame.
 import { ACCENT, INK, MUTED, GRID, fmt } from './theme.js';
+import { showTip, hideTip } from './tooltip.js';
 
 const LINE = '#2a475e';
 const MONTHS_PER_SEC = 12;   // 1× = one year per second (about 13 s for the whole chart)
@@ -48,6 +49,11 @@ export function drawReleases(rel) {
   const avgPath = svg.append('path').attr('fill', 'none').attr('stroke', LINE).attr('stroke-width', 2.6);
   const head = svg.append('circle').attr('r', 5).attr('fill', ACCENT).attr('stroke', '#fff').attr('stroke-width', 2);
 
+  // hover marker for the tooltip: a light vertical rule and a dot on the line
+  const hover = svg.append('g').attr('pointer-events', 'none').style('display', 'none');
+  hover.append('line').attr('y1', m.top).attr('y2', H - m.bottom).attr('stroke', '#a7bacc');
+  const hoverDot = hover.append('circle').attr('r', 4).attr('fill', '#fff').attr('stroke', LINE).attr('stroke-width', 2);
+
   // ---- playback state
   let pos = 0, speed = 2, playing = false, last = null, raf = null;
   const scrub = d3.select('#relScrub').attr('max', N - 1);
@@ -76,12 +82,29 @@ export function drawReleases(rel) {
     raf = requestAnimationFrame(tick);
   }
   function setPlaying(p) {
+    if (raf) { cancelAnimationFrame(raf); raf = null; }   // never run two animation loops at once
     playing = p; last = null;
     playBtn.text(p ? '❚❚ Pause' : (pos >= N - 1 ? '▶ Replay' : '▶ Play'))
       .attr('aria-label', p ? 'Pause animation' : 'Play animation');
     if (p) { if (pos >= N - 1) pos = 0; raf = requestAnimationFrame(tick); }
-    else if (raf) cancelAnimationFrame(raf);
   }
+
+  // ---- tooltip: hover anywhere over the plot to see the nearest month the line has reached
+  const tip = d3.select('#tip0'), wrap = tip.node().parentNode;
+  const bisect = d3.bisector(d => d.date).center;
+  svg.append('rect').attr('x', m.left).attr('y', m.top).attr('width', W - m.left - m.right).attr('height', H - m.top - m.bottom)
+    .attr('fill', 'transparent')
+    .on('mousemove', event => {
+      const [mx] = d3.pointer(event, svg.node());              // in viewBox units
+      const i = Math.min(bisect(data, x.invert(mx)), Math.floor(pos));   // only months already drawn
+      const d = data[i];
+      hover.style('display', null).select('line').attr('x1', x(d.date)).attr('x2', x(d.date));
+      hoverDot.attr('cx', x(d.date)).attr('cy', y(d.avg));
+      const [px, py] = d3.pointer(event, wrap);                 // in page pixels, for the tooltip box
+      showTip(tip, px, py, `<b>${fmtMonth(d.date)}</b>${fmt(d.games)} games released<br>` +
+        `3-month average: ${fmt(Math.round(d.avg))} a month`);
+    })
+    .on('mouseleave', () => { hover.style('display', 'none'); hideTip(tip); });
 
   playBtn.on('click', () => setPlaying(!playing));
   d3.select('#relRestart').on('click', () => { pos = 0; render(); setPlaying(true); });
