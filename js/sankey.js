@@ -13,6 +13,7 @@ const NODE_SHADES = ['#1b2838', '#2a475e', '#3e5b74', '#55718a', '#6c88a0'];
 export function drawSankey(data) {
   const W = 690, H = 500;
   const total = data.totalGames;
+  const ALL = `all ${fmt(total)} games`;   // the base for every percentage of the whole chart
 
   // ---- build the graph: every path becomes two link segments sharing one path object ----
   const nodes = data.nodes.map(n => ({ ...n }));
@@ -85,26 +86,29 @@ export function drawSankey(data) {
   const bandG = svg.append('g').attr('fill', 'none');
   const bands = bandG.selectAll('path').data(bandData).join('path').attr('stroke', BAND)
     .attr('aria-label', d => `${d.source.id} to ${d.target.id}: ${fmt(d.value)} games`);
-  bindTip(bands, tip, d => {
-    let html = `<b>${d.source.id} → ${d.target.id}</b>${fmt(d.value)} games (${pct(d.value, total)} of all games shown)`;
-    if (selected !== null && selected !== d.source.id && selected !== d.target.id) {
-      const n = selectedIn(d);
-      if (n > 0) html += `<br>Through ${selected}: ${fmt(n)} (${pct(n, d.value)})`;
+  // Band tooltip, one plain sentence: "600 1st games are free (10% of all 6,170 games)".
+  // With a group highlighted, a second sentence about the highlighted games:
+  //   band touches it  -> "That's 17% of all 1st games."
+  //   band doesn't     -> "Of these, 300 (50%) are 1st games."  (or "None of these are 1st games.")
+  const bandTip = band => {
+    let html = `<b>${band.source.id} → ${band.target.id}</b>${fmt(band.value)} ${describe(band.source.id)[1]} `
+      + `${describe(band.target.id)[0]} (${pct(band.value, total)} of ${ALL})`;
+    if (selected === band.source.id || selected === band.target.id) {
+      html += `<br>That's ${pct(band.value, nodeTotal(selected))} of all ${describe(selected)[1]}.`;
+    } else if (selected !== null) {
+      const k = selectedIn(band);
+      html += k > 0 ? `<br>Of these, <strong>${fmt(k)} (${pct(k, band.value)})</strong> ${describe(selected)[0]}.`
+        : `<br>None of these ${describe(selected)[0]}.`;
     }
     return html;
-  });
+  };
+  bindTip(bands, tip, bandTip);
   // highlight layer: the selected games inside each band, drawn on top. It takes the mouse, so where a
   // selected piece crosses unselected bands, hovering shows the selected piece's tooltip; elsewhere the
   // band underneath shows its own. (Mouse only: keyboard users get the same text by focusing the band.)
   const highlightG = svg.append('g').attr('class', 'highlights').attr('fill', 'none');
   const wrap = tip.node().parentNode;
-  const pieceTip = d => {
-    const band = d.band;
-    if (selected === band.source.id || selected === band.target.id) {
-      return `<b>${band.source.id} → ${band.target.id}</b>${fmt(band.value)} games (${pct(band.value, total)} of all games shown)`;
-    }
-    return `<b>${band.source.id} → ${band.target.id}</b>Through ${selected}: ${fmt(d.value)} of ${fmt(band.value)} games (${pct(d.value, band.value)})`;
-  };
+  const pieceTip = d => bandTip(d.band);   // a highlighted piece says the same as the band it sits in
 
   // merge contiguous segments into one band shape: span from the top of the first to the bottom of the last
   function merge(subs) {
@@ -158,7 +162,7 @@ export function drawSankey(data) {
     const st = d3.select('#state3').html('');
     if (selected) {
       const n = nodeTotal(selected);
-      st.append('span').text(`Highlighting: ${selected}, ${fmt(n)} games (${pct(n, total)} of all games shown).`);
+      st.append('span').text(`Highlighting: ${fmt(n)} ${describe(selected)[1]} (${pct(n, total)} of ${ALL}).`);
     }   // the Reset button below clears the highlight (and the layout)   // nothing selected: leave it empty (the hint under the questions already says how)
   }
 
@@ -172,13 +176,15 @@ export function drawSankey(data) {
   // ---- interactions ----
   const nodeTip = (el, d) => {
     const n = nodeTotal(d.id);
-    let html = `<b>${d.id}</b>${fmt(n)} games (${pct(n, total)})`;
-    if (showsCount(d)) {                  // e.g. "201 of 423 games are 1st games (48%). That's 6% of all 1st games."
-      const k = both(selected, d.id), [verb, noun] = describe(selected);
-      // name the hovered group too: "816 of 3,547 <strong>1st games</strong> average under 1 hr of play"
+    // "3,547 1st games (57% of all 6,170 games)", then one line that depends on the highlight
+    let html = `<b>${d.id}</b>${fmt(n)} ${describe(d.id)[1]} (${pct(n, total)} of ${ALL})`;
+    if (selected === null) html += '<br><i>Click to follow these games across the chart.</i>';
+    else if (d.id === selected) html += '<br><i>Highlighted. Click again to clear.</i>';
+    else if (showsCount(d)) {             // always from the highlighted group: "Of the 3,547 1st games, 816 (23%) average under 1 hr of play"
+      const s = nodeTotal(selected), k = both(selected, d.id);
       // (<strong>, not <b>: .tip b is styled as the tooltip's heading line)
-      html += `<br>${fmt(k)} of ${fmt(n)} <strong>${describe(d.id)[1]}</strong> ${verb} (${pct(k, n)}). That's ${pct(k, nodeTotal(selected))} of all ${noun}.`;
-    }
+      html += `<br>Of the ${fmt(s)} ${describe(selected)[1]}, <strong>${fmt(k)} (${pct(k, s)})</strong> ${describe(d.id)[0]}.`;
+    } else html += '<br><i>Click to highlight this group instead.</i>';
     showTipBeside(tip, el.querySelector('rect'), html);
   };
 
